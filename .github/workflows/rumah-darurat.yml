@@ -1,10 +1,12 @@
 # Rumah darurat 20 @JprxBot — tombol daruratnya adalah Run workflow ini.
-# HANYA workflow_dispatch manual: tidak ada schedule/push/pull_request,
-# jadi tidak ada menit terbuang dan fork/PR orang lain tidak bisa
-# menjalankan job ini (secrets hanya untuk run manual pemilik repo).
+# Manual (workflow_dispatch) + schedule tiap 5 jam. Run terjadwal hanya
+# polling kalau webhook kosong; webhook rumah lain aktif = skip (exit 0),
+# bot utama hidup = 409 lalu berhenti. Tidak merebut rumah aktif.
 name: Rumah Darurat 20 (polling lite)
 
 "on":
+  schedule:
+    - cron: "17 */5 * * *"
   workflow_dispatch:
     inputs:
       force:

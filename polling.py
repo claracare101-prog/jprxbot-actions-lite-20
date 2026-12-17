@@ -490,11 +490,17 @@ def main():
     ok, pesan = preflight(tg, force)
     log(pesan)
     if not ok:
-        return 1
+        # Run terjadwal yang skip (webhook rumah lain aktif) bukan kegagalan.
+        return 0 if os.environ.get("GITHUB_EVENT_NAME") == "schedule" else 1
     me = tg("getMe", {})
     if me.get("ok"):
         log(f"Rumah 20 online polling sebagai @{(me.get('result') or {}).get('username')}")
-    return poll_loop(tg=tg)
+    kode = poll_loop(tg=tg)
+    # 409 saat run terjadwal = bot utama hidup, rumah ini memang harus mundur.
+    if kode == 1 and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        log("Run terjadwal mundur: rumah aktif lain yang pegang bot.")
+        return 0
+    return kode
 
 
 if __name__ == "__main__":
