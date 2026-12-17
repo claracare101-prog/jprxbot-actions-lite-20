@@ -1,0 +1,39 @@
+# Rumah darurat 20 @JprxBot — tombol daruratnya adalah Run workflow ini.
+# HANYA workflow_dispatch manual: tidak ada schedule/push/pull_request,
+# jadi tidak ada menit terbuang dan fork/PR orang lain tidak bisa
+# menjalankan job ini (secrets hanya untuk run manual pemilik repo).
+name: Rumah Darurat 20 (polling lite)
+
+"on":
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ambil alih paksa walau webhook rumah lain aktif (deleteWebhook dulu). Kosongkan/false kalau ragu."
+        type: boolean
+        default: false
+
+# Izin seminimal mungkin: job ini tidak menulis apa pun ke repo.
+permissions:
+  contents: read
+
+# Satu rumah 20 dalam satu waktu; run kedua antre, tidak rebutan polling.
+concurrency:
+  group: rumah-darurat-20
+  cancel-in-progress: false
+
+jobs:
+  polling:
+    runs-on: ubuntu-latest
+    # Pagar luar 350 menit; polling.py berhenti sendiri di ~5,5 jam (330m).
+    timeout-minutes: 350
+    env:
+      BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      RUMAH1_WEBHOOK_SECRET: ${{ secrets.RUMAH1_WEBHOOK_SECRET }}
+      RUMAH2_WEBHOOK_SECRET: ${{ secrets.RUMAH2_WEBHOOK_SECRET }}
+      RUMAH3_WEBHOOK_SECRET: ${{ secrets.RUMAH3_WEBHOOK_SECRET }}
+      RUMAH4_WEBHOOK_SECRET: ${{ secrets.RUMAH4_WEBHOOK_SECRET }}
+      FORCE: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Polling darurat (maks ~5,5 jam)
+        run: python3 polling.py
