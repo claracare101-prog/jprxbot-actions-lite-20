@@ -58,9 +58,12 @@ class Harness:
 
 class MenuDanAksesTest(unittest.TestCase):
     def test_menu_tiga_baris(self):
-        self.assertEqual(len(polling.BUTTONS["inline_keyboard"]), 3)
-        self.assertTrue(all(len(r) == 2
-                            for r in polling.BUTTONS["inline_keyboard"]))
+        rows = polling.BUTTONS["inline_keyboard"]
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(all(len(r) <= 2 for r in rows))
+        urls = [b["url"] for r in rows for b in r if "url" in b]
+        self.assertEqual(urls, ["https://jprx-games.jprx.workers.dev/"])
+        self.assertIn("jprx-games", polling.handle_text("/games"))
 
     def test_start_kirim_menu_dan_tombol(self):
         h = Harness()
@@ -184,8 +187,8 @@ class GantiRumahTest(unittest.TestCase):
                       h.tg_calls)
 
     def test_pindah_cadangan_set_webhook_lalu_exit(self):
-        for n, base in ((1, "https://jprxbot-lite.claracare101.workers.dev"),
-                        (2, "https://jprxbot-lite-2.claracare101.workers.dev"),
+        for n, base in ((1, "https://jprxbot-lite.jprx.workers.dev"),
+                        (2, "https://jprxbot-lite-2.jprx.workers.dev"),
                         (3, "https://jprxbot-lite-3.netlify.app"),
                         (4, "https://jprxbot-lite-4.vercel.app")):
             h = Harness()
@@ -216,7 +219,7 @@ class PreflightDanLoopTest(unittest.TestCase):
         self.assertTrue(ok)
 
     def test_webhook_aktif_tanpa_force_jangan_polling(self):
-        h = Harness(webhook_url="https://jprxbot-lite.claracare101.workers.dev/webhook/RAHASIA")
+        h = Harness(webhook_url="https://jprxbot-lite.jprx.workers.dev/webhook/RAHASIA")
         ok, pesan = polling.preflight(h.tg, force=False)
         self.assertFalse(ok)
         self.assertIn("Cadangan 1", pesan)

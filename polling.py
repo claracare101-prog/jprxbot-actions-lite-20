@@ -51,6 +51,7 @@ MENU = ("🚨 Mode darurat @JprxBot (rumah cadangan 20, GitHub Actions)\n"
         "/kurs — USD ke IDR\n"
         "/gambar <deskripsi> — buat gambar langsung\n"
         "/status — status cadangan\n"
+        "🎮 /games — 12 game kita https://jprx-games.jprx.workers.dev/\n"
         "🏠 Ganti Rumah — pindah rumah pakai tombol\n"
         "Chat bebas dijawab AI gratis Pollinations (tanpa key, terbatas).\n"
         "Fitur lengkap balik sendiri saat mesin Jprx hidup lagi.")
@@ -60,7 +61,8 @@ BUTTONS = {"inline_keyboard": [
     [{"text": "🌦 Cuaca", "callback_data": "cuaca"},
      {"text": "🪙 Crypto", "callback_data": "crypto"}],
     [{"text": "💱 Kurs", "callback_data": "kurs"},
-     {"text": "❓ Bantuan", "callback_data": "bantuan"}],
+     {"text": "🎮 Games", "url": "https://jprx-games.jprx.workers.dev/"}],
+    [{"text": "❓ Bantuan", "callback_data": "bantuan"}],
 ]}
 RUMAH_BUTTONS = {"inline_keyboard": [
     [{"text": "🏠 Kembali ke Rumah Utama", "callback_data": "rumah_utama"}],
@@ -75,10 +77,10 @@ RUMAH_BUTTONS = {"inline_keyboard": [
 # URL rumah bukan secret (webhook-nya dilindungi secret masing-masing).
 RUMAH_TUJUAN = {
     "rumah_cadangan1": ("Cadangan 1 Cloudflare",
-                        "https://jprxbot-lite.claracare101.workers.dev",
+                        "https://jprxbot-lite.jprx.workers.dev",
                         "RUMAH1_WEBHOOK_SECRET"),
     "rumah_cadangan2": ("Cadangan 2 Cloudflare",
-                        "https://jprxbot-lite-2.claracare101.workers.dev",
+                        "https://jprxbot-lite-2.jprx.workers.dev",
                         "RUMAH2_WEBHOOK_SECRET"),
     "rumah_cadangan3": ("Cadangan 3 Netlify",
                         "https://jprxbot-lite-3.netlify.app",
@@ -250,9 +252,12 @@ def handle_text(text):
             return cmd_crypto()
         if cmd == "/kurs":
             return cmd_kurs()
+        if cmd in ("/games", "/game"):
+            return ("🎮 Games Kita — 12 game salju di web kita:\n"
+                    "https://jprx-games.jprx.workers.dev/")
         if cmd.startswith("/"):
             return ("Perintah itu tidak ada di mode darurat. Yang bisa: "
-                    "/cuaca, /crypto, /kurs, /gambar <deskripsi>, /status, "
+                    "/cuaca, /crypto, /kurs, /games, /gambar <deskripsi>, /status, "
                     "/menu. Atau chat bebas saja.")
         return chat_ai(text)
     except Exception:
