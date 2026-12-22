@@ -53,7 +53,7 @@ MENU = ("🚨 Mode darurat @JprxBot (rumah cadangan 20, GitHub Actions)\n"
         "/status — status cadangan\n"
         "🎮 /games — 12 game kita https://jprx-games.jprx.workers.dev/\n"
         "🏠 Ganti Rumah — pindah rumah pakai tombol\n"
-        "Chat bebas dijawab AI gratis Pollinations (tanpa key, terbatas).\n"
+        "Chat bebas dijawab 47 AI gratis rumah utama (kunci via secret AI_KEYS_JSON).\n"
         "Fitur lengkap balik sendiri saat mesin Jprx hidup lagi.")
 BUTTONS = {"inline_keyboard": [
     [{"text": "🖼 Buat Gambar", "callback_data": "gambar"},
@@ -210,7 +210,41 @@ def chat_rate_limited(status, out):
                   out or "", re.I))
 
 
+# 43 AI berkunci rumah utama (47 total; kunci HANYA dari secret
+# AI_KEYS_JSON GitHub Actions, repo ini publik jadi tidak ditanam).
+AI_ROWS = [{'id': 'vaaya', 'nama': 'Vaaya — openai/gpt-oss-120b:free', 'model': 'openai/gpt-oss-120b:free', 'base': 'https://vaaya.ai/api/llm/v1', 'berkunci': True}, {'id': 'tokenrouter', 'nama': 'TokenRouter — deepseek/deepseek-v4.1-flash-1017-free', 'model': 'deepseek/deepseek-v4.1-flash-1017-free', 'base': 'https://api.tokenrouter.com/v1', 'berkunci': True}, {'id': 'dlnew', 'nama': 'dl.new — deepseek/deepseek-v4.1-flash-1017', 'model': 'deepseek/deepseek-v4.1-flash-1017', 'base': 'https://api.dl.new/v1', 'berkunci': True}, {'id': 'ciora', 'nama': 'Ciora — ciora-ai-free', 'model': 'ciora-ai-free', 'base': 'https://ciora.id/v1', 'berkunci': True}, {'id': 'inferway', 'nama': 'Inferway — inferway/qwen3.8-27b-uncensored', 'model': 'inferway/qwen3.8-27b-uncensored', 'base': 'https://api.inferway.ai/v1', 'berkunci': True}, {'id': 'yapi', 'nama': 'Y-API — deepseek/deepseek-v4-flash', 'model': 'deepseek/deepseek-v4-flash', 'base': 'https://api.y-api.bestvirtualgoods.com/v1', 'berkunci': True}, {'id': 'neosantara', 'nama': 'Neosantara — solar-mini-4.5-free', 'model': 'solar-mini-4.5-free', 'base': 'https://api.neosantara.xyz/v1', 'berkunci': True}, {'id': 'bharatrouter', 'nama': 'BharatRouter — gpt-oss-120b', 'model': 'gpt-oss-120b', 'base': 'https://api.bharatrouter.com/v1', 'berkunci': True}, {'id': 'broadnet', 'nama': 'BroadNet — broadnet/gemma-4-26b-a4b', 'model': 'broadnet/gemma-4-26b-a4b', 'base': 'https://inference.broadnet.ai/v1', 'berkunci': True}, {'id': 'publicai', 'nama': 'Public AI — swiss-ai/apertus-8b-instruct', 'model': 'swiss-ai/apertus-8b-instruct', 'base': 'https://api.publicai.co/v1', 'berkunci': True}, {'id': 'meganova', 'nama': 'MegaNova — mistralai/Mistral-Small-3.2-24B-Instruct-2506', 'model': 'mistralai/Mistral-Small-3.2-24B-Instruct-2506', 'base': 'https://api.meganova.ai/v1', 'berkunci': True}, {'id': 'apishare', 'nama': 'APIShare — alibaba/qwen3.7-plus:free', 'model': 'alibaba/qwen3.7-plus:free', 'base': 'https://apishare.cc/v1', 'berkunci': True}, {'id': 'bazaarlink', 'nama': 'BazaarLink — deepseek-flash-free', 'model': 'deepseek-flash-free', 'base': 'https://api.bazaarlink.ai/v1', 'berkunci': True}, {'id': 'cohere', 'nama': 'Cohere — command-a-plus-05-2026', 'model': 'command-a-plus-05-2026', 'base': 'https://api.cohere.ai/compatibility/v1', 'berkunci': True}, {'id': 'dreamprompting', 'nama': 'DreamPrompting — groq/openai/gpt-oss-120b', 'model': 'groq/openai/gpt-oss-120b', 'base': 'https://dreamprompting.com/api/v1', 'berkunci': True}, {'id': 'freeai', 'nama': 'Free.ai — qwen7b', 'model': 'qwen7b', 'base': 'https://api.free.ai/v1', 'berkunci': True}, {'id': 'hanzo', 'nama': 'Hanzo — moonshotai/kimi-k3.1-pro', 'model': 'moonshotai/kimi-k3.1-pro', 'base': 'https://api.hanzo.ai/v1', 'berkunci': True}, {'id': 'infrax', 'nama': 'InfraX — openrouter/google/gemma-4-26b-a4b-it:free', 'model': 'openrouter/google/gemma-4-26b-a4b-it:free', 'base': 'https://infrax.site/v1', 'berkunci': True}, {'id': 'internai', 'nama': 'Intern AI — intern-latest', 'model': 'intern-latest', 'base': 'https://chat.intern-ai.org.cn/api/v1', 'berkunci': True}, {'id': 'llmkiwi', 'nama': 'LLM.kiwi — auto', 'model': 'auto', 'base': 'https://api.llm.kiwi/v1', 'berkunci': True}, {'id': 'mnnai', 'nama': 'MNN AI — gpt-4o-mini', 'model': 'gpt-4o-mini', 'base': 'https://api.mnnai.ru/v1', 'berkunci': True}, {'id': 'nabh', 'nama': 'nabh.cloud — gpt-oss-20b', 'model': 'gpt-oss-20b', 'base': 'https://api.nabh.cloud/v1', 'berkunci': True}, {'id': 'raon', 'nama': 'Raon — raon-1-mini', 'model': 'raon-1-mini', 'base': 'https://raon-api.krafton.ai/v1', 'berkunci': True}, {'id': 'sandbase', 'nama': 'SandBase — deepseek/deepseek-v4.1-flash:free', 'model': 'deepseek/deepseek-v4.1-flash:free', 'base': 'https://api.sandbase.ai/v1', 'berkunci': True}, {'id': 'synap', 'nama': 'Synap — qwen3-coder-30b', 'model': 'qwen3-coder-30b', 'base': 'https://synap402.com/v1', 'berkunci': True}, {'id': 'waterfall', 'nama': 'Waterfall — nemotron-3-nano-omni-30b-a3b-reasoning-free', 'model': 'nemotron-3-nano-omni-30b-a3b-reasoning-free', 'base': 'https://api.getwaterfall.org/v1', 'berkunci': True}, {'id': 'agnes', 'nama': 'Agnes — agnes-3.0-flash', 'model': 'agnes-3.0-flash', 'base': 'https://apihub.agnes-ai.com/v1', 'berkunci': True}, {'id': 'botscanner', 'nama': 'Botscanner — autobench/beta-cost', 'model': 'autobench/beta-cost', 'base': 'https://api.autobench.org/v1', 'berkunci': True}, {'id': 'plugsky', 'nama': 'Plugsky — plugsky-micro', 'model': 'plugsky-micro', 'base': 'https://api.plugsky.com/v1', 'berkunci': True}, {'id': 'xkiro', 'nama': 'xKiro — qwen/qwen3.8-omni-flash:free', 'model': 'qwen/qwen3.8-omni-flash:free', 'base': 'https://api.xkiro.com/v1', 'berkunci': True}, {'id': 'crowllm', 'nama': 'Crowllm — glm-5.3-flash:free', 'model': 'glm-5.3-flash:free', 'base': 'https://crowllm.com/v1', 'berkunci': True}, {'id': 'grexlabs', 'nama': 'Grexlabs — auto:free', 'model': 'auto:free', 'base': 'https://www.grexlabs.in/api/v1', 'berkunci': True}, {'id': 'orcarouter', 'nama': 'Orcarouter — z-ai/glm-5.3-flash-free', 'model': 'z-ai/glm-5.3-flash-free', 'base': 'https://api.orcarouter.ai/v1', 'berkunci': True}, {'id': 'tenstorrent', 'nama': 'Tenstorrent — deepseek-ai/DeepSeek-V4.1-Flash-1017', 'model': 'deepseek-ai/DeepSeek-V4.1-Flash-1017', 'base': 'https://console.tenstorrent.com/v1', 'berkunci': True}, {'id': 'anonrouter', 'nama': 'AnonRouter — anonrouter/free', 'model': 'anonrouter/free', 'base': 'https://api.anonrouter.com/v1', 'berkunci': True}, {'id': 'meldport', 'nama': 'Meldport — gpt-5.6-luna:free', 'model': 'gpt-5.6-luna:free', 'base': 'https://api.meldport.com/v1', 'berkunci': True}, {'id': 'tokenharbor', 'nama': 'TokenHarbor — deepseek-v4.1-flash:free', 'model': 'deepseek-v4.1-flash:free', 'base': 'https://tokenharbor.ai/v1', 'berkunci': True}, {'id': 'coarena', 'nama': 'Coarena — deepseek-v4-1-flash-1017', 'model': 'deepseek-v4-1-flash-1017', 'base': 'https://coarena.ai/api/v1', 'berkunci': True}, {'id': 'devzero', 'nama': 'DevZero — openrouter/free', 'model': 'openrouter/free', 'base': 'https://shared.gateway.nautili.ai/v1', 'berkunci': True}, {'id': 'inferaft', 'nama': 'Inferaft — deepseek-v4.1-flash', 'model': 'deepseek-v4.1-flash', 'base': 'https://inferaft.com/v1', 'berkunci': True}, {'id': 'llmkita', 'nama': 'LLM KITA — ergo-1.0', 'model': 'ergo-1.0', 'base': 'https://api.llm-kita.com/api/v1', 'berkunci': True}, {'id': 'powertokens', 'nama': 'PowerTokens — glm-4.7-flash', 'model': 'glm-4.7-flash', 'base': 'https://api.powertokens.ai/v1', 'berkunci': True}, {'id': 'malibu', 'nama': 'Malibu — glm-5.3-flash-uncensored', 'model': 'glm-5.3-flash-uncensored', 'base': 'https://api.malibu.tech/v1', 'berkunci': True}]
+
+def chat_berkunci(text):
+    try:
+        keys = json.loads(os.environ.get("AI_KEYS_JSON") or "{}")
+    except Exception:
+        keys = {}
+    for row in AI_ROWS[:10]:
+        key = keys.get(row["id"])
+        if not key:
+            continue
+        body = json.dumps({"model": row["model"], "messages": [
+            {"role": "system", "content": "Jawab Bahasa Indonesia santai, singkat."},
+            {"role": "user", "content": text[:4000]}]}).encode()
+        req = urllib.request.Request(
+            row["base"].rstrip("/") + "/chat/completions", data=body,
+            headers={"Content-Type": "application/json",
+                     "Authorization": "Bearer " + key})
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                d = json.loads(r.read().decode())
+            out = (d["choices"][0]["message"]["content"] or "").strip()
+            if out:
+                return out + "\n— " + row["nama"].split(" — ")[0]
+        except Exception:
+            continue
+    return None
+
+
 def chat_ai(text):
+    out = chat_berkunci(text)
+    if out:
+        return out
     prompt = ("Jawab singkat Bahasa Indonesia santai. " + text)[:1500]
     url = ("https://text.pollinations.ai/" + urllib.parse.quote(prompt)
            + "?referrer=jprxbot-lite-20")

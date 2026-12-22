@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 350
     env:
       BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+      AI_KEYS_JSON: ${{ secrets.AI_KEYS_JSON }}
       RUMAH1_WEBHOOK_SECRET: ${{ secrets.RUMAH1_WEBHOOK_SECRET }}
       RUMAH2_WEBHOOK_SECRET: ${{ secrets.RUMAH2_WEBHOOK_SECRET }}
       RUMAH3_WEBHOOK_SECRET: ${{ secrets.RUMAH3_WEBHOOK_SECRET }}
